@@ -1,4 +1,18 @@
 {
   "_comment": "Manual GPS corrections applied at map generation time. Add entries here to override EXIF values without touching source files.",
-  "_example": {"IMG_XXXX.HEIC": {"lat": 49.12345, "lon": 10.12345, "acc": 10.0}}
+  "_example": {
+    "IMG_XXXX.HEIC": {
+      "lat": 49.12345,
+      "lon": 10.12345,
+      "acc": 10.0
+    }
+  },
+  "IMG_0171.HEIC": {
+    "lat": 49.4643082,
+    "lon": 10.9408373,
+    "acc": 15.0
+  },
+  "IMG_0179.HEIC": {
+    "acc": 10.0
+  }
 }

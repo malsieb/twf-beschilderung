@@ -26,6 +26,9 @@ WEB = BASE / "docs"
 THUMBS = WEB / "thumbs"
 FULL = WEB / "full"
 VIDEOS = WEB / "videos"
+NEW_DIR = BASE / "271214-Bilder-Doku"   # current signposts (after the change)
+TRAILS_FILE = BASE / "trails.json"   # trail lines (snapshot of geoportal.fuerth.de, via trailworks-fuerth.de)
+LEGACY = BASE / "legacy_markers.json"   # old signposts (sources no longer in repo)
 
 THUMB_WIDTH = 300   # px, for map markers
 FULL_WIDTH = 1400   # px, for lightbox
@@ -57,6 +60,12 @@ def get_gps_heic(path: Path):
     lon = dms_to_decimal(gps[4], gps.get(3, "E"))
     acc = round(float(gps[31]), 1) if 31 in gps else None
     return lat, lon, acc, img
+
+
+def get_date_heic(path: Path):
+    ex = Image.open(path).getexif().get_ifd(0x8769)
+    d = ex.get(36867) or ""
+    return d[:10].replace(":", "-")
 
 
 def get_gps_mov(path: Path):
@@ -145,7 +154,7 @@ def process_heic(path: Path):
 
     return {"name": path.name, "lat": lat, "lon": lon, "acc": acc,
             "thumb": f"thumbs/{stem}.jpg", "full": f"full/{stem}.jpg",
-            "type": "image"}
+            "type": "image", "date": get_date_heic(path), "set": "new"}
 
 
 def process_mov(path: Path):
@@ -170,7 +179,7 @@ def process_mov(path: Path):
 
     return {"name": path.name, "lat": lat, "lon": lon,
             "thumb": f"thumbs/{stem}.jpg", "full": f"full/{stem}.jpg",
-            "video": f"videos/{stem}.mp4", "type": "video"}
+            "video": f"videos/{stem}.mp4", "type": "video", "set": "new"}
 
 
 COLS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
@@ -220,6 +229,7 @@ def build_html(markers):
 
     markers_js = json.dumps(markers, indent=2)
     grid_js = json.dumps(grid)
+    trails_js = json.dumps(json.loads(TRAILS_FILE.read_text()) if TRAILS_FILE.exists() else [])
 
     return f"""<!DOCTYPE html>
 <html lang="de">
@@ -240,6 +250,16 @@ def build_html(markers):
   .thumb-inner {{ position: relative; display: inline-block; }}
   .acc-fair img, img.acc-fair, .thumb-cluster img.acc-fair  {{ border-color: #e09600; }}
   .acc-poor img, img.acc-poor, .thumb-cluster img.acc-poor  {{ border-color: #d42020; }}
+  .star-badge {{ position:absolute; top:-5px; right:-5px; width:15px; height:15px;
+    display:flex; align-items:center; justify-content:center;
+    background:#1a73e8; border:1.5px solid #fff; border-radius:50%;
+    box-shadow:0 1px 3px rgba(0,0,0,.4); pointer-events:none; z-index:2; }}
+  .star-badge svg {{ width:9px; height:9px; fill:#fff; display:block; }}
+  .thumb-cluster .star-badge {{ top:0; right:0; }}
+  .legend {{ background:#fff; padding:6px 10px; border-radius:4px; font-size:.8rem;
+    box-shadow:0 1px 5px rgba(0,0,0,.4); line-height:1.5; }}
+  .legend i {{ display:inline-block; width:12px; height:12px; margin-right:6px;
+    vertical-align:middle; border:2px solid #fff; box-shadow:0 0 0 1px #888; }}
   /* Stacked cluster icon */
   .thumb-cluster {{ position: relative; width: 72px; height: 72px; cursor: pointer; }}
   .thumb-cluster img {{
@@ -319,6 +339,7 @@ def build_html(markers):
 <script>
 const markers = {markers_js};
 const gridParams = {grid_js};
+const trails = {trails_js};
 
 const map = L.map('map', {{maxZoom: 21}}).setView([{center_lat:.6f}, {center_lon:.6f}], 15);
 // All providers below work from file:// (no Referer enforcement)
@@ -382,10 +403,15 @@ const gridLayer = buildGridLayer();
 gridLayer.addTo(map);
 
 cyclOsm.addTo(map);
+const trailOverlays = {{}};
+trails.forEach(t => {{
+  trailOverlays['Trail: ' + t.name] = L.polyline(t.coords, {{color: t.color, weight: 3, opacity: 0.9}})
+    .bindTooltip(t.name, {{sticky: true}}).addTo(map);
+}});
 L.control.layers(
   {{ 'CyclOSM (Wege)': cyclOsm, 'Satellit': satellite, 'Esri Topo': esriTopo,
      'CartoDB Voyager': cartoLayer, 'OpenTopoMap': topoLayer }},
-  {{ 'Wanderwege-Overlay': hikingOverlay, 'Planquadrat-Raster': gridLayer }},
+  {{ ...trailOverlays, 'Wanderwege-Overlay': hikingOverlay, 'Planquadrat-Raster': gridLayer }},
   {{ position: 'topright' }}
 ).addTo(map);
 
@@ -398,6 +424,7 @@ function distM(a, b) {{
 }}
 
 const RADIUS_M = 20;
+const STAR = '<span class="star-badge"><svg viewBox="0 0 24 24"><path d="M12 1.5l3 7.3 7.9.6-6 5.2 1.9 7.7L12 18.1 5.2 22.3l1.9-7.7-6-5.2 7.9-.6z"/></svg></span>';
 
 // Lightbox state — group holds indices of markers in the current local set
 let lbGroup = [];
@@ -413,7 +440,8 @@ function showLbAt(pos) {{
   const m = markers[lbGroup[lbPos]];
   const isVideo = m.type === 'video';
   const accStr = m.acc ? `  ·  ±${{Math.round(m.acc)}}m` : '';
-  lbCap.textContent = `${{m.name}}  ·  ${{m.grid}}${{accStr}}  (${{lbPos + 1}}/${{lbGroup.length}})`;
+  const dateStr = m.date ? `  ·  ${{m.date.split('-').reverse().join('.')}}` : '';
+  lbCap.textContent = `${{m.name}}${{dateStr}}  ·  ${{m.grid}}${{accStr}}  (${{lbPos + 1}}/${{lbGroup.length}})`;
 
   if (isVideo) {{
     lbImg.style.display = 'none';
@@ -501,8 +529,9 @@ const cluster = L.markerClusterGroup({{
   iconCreateFunction: function(c) {{
     const children = c.getAllChildMarkers().slice(0, 3);
     const imgs = children.map(m => `<img src="${{m._thumb}}" alt="" class="${{m._accClass}}">`).join('');
+    const star = c.getAllChildMarkers().some(m => m._isNew) ? STAR : '';
     return L.divIcon({{
-      html: `<div class="thumb-cluster">${{imgs}}</div>`,
+      html: `<div class="thumb-cluster">${{imgs}}${{star}}</div>`,
       className: '',
       iconSize: [72, 72],
       iconAnchor: [36, 36]
@@ -527,19 +556,28 @@ function accClass(acc) {{
 markers.forEach((m, i) => {{
   const icon = L.divIcon({{
     className: 'thumb-icon',
-    html: `<div class="thumb-inner ${{accClass(m.acc)}}"><img src="${{m.thumb}}" alt="${{m.name}}" title="${{m.name}}"></div>`,
+    html: `<div class="thumb-inner ${{accClass(m.acc)}} "><img src="${{m.thumb}}" alt="${{m.name}}" title="${{m.name}}">${{m.set === 'new' ? STAR : ''}}</div>`,
     iconSize: [64, 64],
     iconAnchor: [32, 32]
   }});
   const marker = L.marker([m.lat, m.lon], {{icon}});
   marker._thumb = m.thumb;
   marker._accClass = accClass(m.acc);
+  marker._isNew = m.set === 'new';
   marker._idx = i;
   marker.on('click', () => openLb(i));
   cluster.addLayer(marker);
 }});
 
 map.addLayer(cluster);
+
+const legend = L.control({{position: 'bottomleft'}});
+legend.onAdd = () => {{
+  const d = L.DomUtil.create('div', 'legend');
+  d.innerHTML = '<span style="color:#1a73e8">&#9733;</span> Aufnahme 14.12.2026<br><span style="color:#888">&#9632;</span> Aufnahmen Mai/Juni 2026';
+  return d;
+}};
+legend.addTo(map);
 
 // Fit map to all markers
 const coords = markers.map(m => [m.lat, m.lon]);
@@ -556,14 +594,12 @@ def main():
     VIDEOS.mkdir(parents=True, exist_ok=True)
     FULL.mkdir(parents=True, exist_ok=True)
 
-    files = sorted(BASE.glob("*.HEIC")) + sorted(BASE.glob("*.heic")) + \
-            sorted(BASE.glob("*.MOV")) + sorted(BASE.glob("*.mov"))
+    files = sorted(NEW_DIR.glob("*.HEIC")) + sorted(NEW_DIR.glob("*.heic")) + \
+            sorted(NEW_DIR.glob("*.MOV")) + sorted(NEW_DIR.glob("*.mov"))
 
-    if not files:
-        sys.exit("No HEIC or MOV files found in current directory.")
-
-    print(f"Found {len(files)} media files.")
-    markers = []
+    # Old signposts: sources are gone from the repo, markers live in legacy_markers.json
+    markers = json.loads(LEGACY.read_text()) if LEGACY.exists() else []
+    print(f"Loaded {len(markers)} legacy markers, found {len(files)} new media files.")
 
     for f in files:
         print(f"Processing {f.name} ...", end=" ", flush=True)

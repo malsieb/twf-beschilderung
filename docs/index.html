@@ -17,6 +17,16 @@
   .thumb-inner { position: relative; display: inline-block; }
   .acc-fair img, img.acc-fair, .thumb-cluster img.acc-fair  { border-color: #e09600; }
   .acc-poor img, img.acc-poor, .thumb-cluster img.acc-poor  { border-color: #d42020; }
+  .star-badge { position:absolute; top:-5px; right:-5px; width:15px; height:15px;
+    display:flex; align-items:center; justify-content:center;
+    background:#1a73e8; border:1.5px solid #fff; border-radius:50%;
+    box-shadow:0 1px 3px rgba(0,0,0,.4); pointer-events:none; z-index:2; }
+  .star-badge svg { width:9px; height:9px; fill:#fff; display:block; }
+  .thumb-cluster .star-badge { top:0; right:0; }
+  .legend { background:#fff; padding:6px 10px; border-radius:4px; font-size:.8rem;
+    box-shadow:0 1px 5px rgba(0,0,0,.4); line-height:1.5; }
+  .legend i { display:inline-block; width:12px; height:12px; margin-right:6px;
+    vertical-align:middle; border:2px solid #fff; box-shadow:0 0 0 1px #888; }
   /* Stacked cluster icon */
   .thumb-cluster { position: relative; width: 72px; height: 72px; cursor: pointer; }
   .thumb-cluster img {
@@ -103,6 +113,8 @@ const markers = [
     "thumb": "thumbs/IMG_1227.jpg",
     "full": "full/IMG_1227.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E2"
   },
   {
@@ -113,6 +125,8 @@ const markers = [
     "thumb": "thumbs/IMG_1228.jpg",
     "full": "full/IMG_1228.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E2"
   },
   {
@@ -123,6 +137,8 @@ const markers = [
     "thumb": "thumbs/IMG_1229.jpg",
     "full": "full/IMG_1229.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E2"
   },
   {
@@ -133,6 +149,8 @@ const markers = [
     "thumb": "thumbs/IMG_1230.jpg",
     "full": "full/IMG_1230.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -143,6 +161,8 @@ const markers = [
     "thumb": "thumbs/IMG_1231.jpg",
     "full": "full/IMG_1231.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -153,6 +173,8 @@ const markers = [
     "thumb": "thumbs/IMG_1232.jpg",
     "full": "full/IMG_1232.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -163,6 +185,8 @@ const markers = [
     "thumb": "thumbs/IMG_1233.jpg",
     "full": "full/IMG_1233.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C3"
   },
   {
@@ -173,6 +197,8 @@ const markers = [
     "thumb": "thumbs/IMG_1234.jpg",
     "full": "full/IMG_1234.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C3"
   },
   {
@@ -183,6 +209,8 @@ const markers = [
     "thumb": "thumbs/IMG_1235.jpg",
     "full": "full/IMG_1235.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C3"
   },
   {
@@ -193,6 +221,8 @@ const markers = [
     "thumb": "thumbs/IMG_1236.jpg",
     "full": "full/IMG_1236.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C3"
   },
   {
@@ -203,6 +233,8 @@ const markers = [
     "thumb": "thumbs/IMG_1237.jpg",
     "full": "full/IMG_1237.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -213,6 +245,8 @@ const markers = [
     "thumb": "thumbs/IMG_1238.jpg",
     "full": "full/IMG_1238.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -223,6 +257,8 @@ const markers = [
     "thumb": "thumbs/IMG_1239.jpg",
     "full": "full/IMG_1239.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -233,6 +269,8 @@ const markers = [
     "thumb": "thumbs/IMG_1240.jpg",
     "full": "full/IMG_1240.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -243,6 +281,8 @@ const markers = [
     "thumb": "thumbs/IMG_1241.jpg",
     "full": "full/IMG_1241.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "B2"
   },
   {
@@ -253,6 +293,8 @@ const markers = [
     "thumb": "thumbs/IMG_1242.jpg",
     "full": "full/IMG_1242.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "B2"
   },
   {
@@ -263,6 +305,8 @@ const markers = [
     "thumb": "thumbs/IMG_1243.jpg",
     "full": "full/IMG_1243.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "B2"
   },
   {
@@ -273,6 +317,8 @@ const markers = [
     "thumb": "thumbs/IMG_1244.jpg",
     "full": "full/IMG_1244.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -283,6 +329,8 @@ const markers = [
     "thumb": "thumbs/IMG_1245.jpg",
     "full": "full/IMG_1245.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -293,6 +341,8 @@ const markers = [
     "thumb": "thumbs/IMG_1246.jpg",
     "full": "full/IMG_1246.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -303,6 +353,8 @@ const markers = [
     "thumb": "thumbs/IMG_1247.jpg",
     "full": "full/IMG_1247.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -313,6 +365,8 @@ const markers = [
     "thumb": "thumbs/IMG_1248.jpg",
     "full": "full/IMG_1248.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -323,6 +377,8 @@ const markers = [
     "thumb": "thumbs/IMG_1249.jpg",
     "full": "full/IMG_1249.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -333,6 +389,8 @@ const markers = [
     "thumb": "thumbs/IMG_1251.jpg",
     "full": "full/IMG_1251.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -343,6 +401,8 @@ const markers = [
     "thumb": "thumbs/IMG_1252.jpg",
     "full": "full/IMG_1252.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D1"
   },
   {
@@ -353,6 +413,8 @@ const markers = [
     "thumb": "thumbs/IMG_1253.jpg",
     "full": "full/IMG_1253.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -363,6 +425,8 @@ const markers = [
     "thumb": "thumbs/IMG_1254.jpg",
     "full": "full/IMG_1254.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -373,6 +437,8 @@ const markers = [
     "thumb": "thumbs/IMG_1255.jpg",
     "full": "full/IMG_1255.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -383,6 +449,8 @@ const markers = [
     "thumb": "thumbs/IMG_1256.jpg",
     "full": "full/IMG_1256.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -393,6 +461,8 @@ const markers = [
     "thumb": "thumbs/IMG_1257.jpg",
     "full": "full/IMG_1257.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "C2"
   },
   {
@@ -403,6 +473,8 @@ const markers = [
     "thumb": "thumbs/IMG_1258.jpg",
     "full": "full/IMG_1258.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "B2"
   },
   {
@@ -413,6 +485,8 @@ const markers = [
     "thumb": "thumbs/IMG_1259.jpg",
     "full": "full/IMG_1259.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "B3"
   },
   {
@@ -423,6 +497,8 @@ const markers = [
     "thumb": "thumbs/IMG_1261.jpg",
     "full": "full/IMG_1261.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -433,6 +509,8 @@ const markers = [
     "thumb": "thumbs/IMG_1262.jpg",
     "full": "full/IMG_1262.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -443,6 +521,8 @@ const markers = [
     "thumb": "thumbs/IMG_1263.jpg",
     "full": "full/IMG_1263.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -453,6 +533,8 @@ const markers = [
     "thumb": "thumbs/IMG_1264.jpg",
     "full": "full/IMG_1264.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -463,6 +545,8 @@ const markers = [
     "thumb": "thumbs/IMG_1265.jpg",
     "full": "full/IMG_1265.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -473,6 +557,8 @@ const markers = [
     "thumb": "thumbs/IMG_1266.jpg",
     "full": "full/IMG_1266.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -483,6 +569,8 @@ const markers = [
     "thumb": "thumbs/IMG_1267.jpg",
     "full": "full/IMG_1267.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -493,6 +581,8 @@ const markers = [
     "thumb": "thumbs/IMG_1268.jpg",
     "full": "full/IMG_1268.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -503,6 +593,8 @@ const markers = [
     "thumb": "thumbs/IMG_1269.jpg",
     "full": "full/IMG_1269.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -513,6 +605,8 @@ const markers = [
     "thumb": "thumbs/IMG_1270.jpg",
     "full": "full/IMG_1270.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -523,6 +617,8 @@ const markers = [
     "thumb": "thumbs/IMG_1271.jpg",
     "full": "full/IMG_1271.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -533,6 +629,8 @@ const markers = [
     "thumb": "thumbs/IMG_1272.jpg",
     "full": "full/IMG_1272.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -543,6 +641,8 @@ const markers = [
     "thumb": "thumbs/IMG_1273.jpg",
     "full": "full/IMG_1273.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "D3"
   },
   {
@@ -553,6 +653,8 @@ const markers = [
     "thumb": "thumbs/IMG_1274.jpg",
     "full": "full/IMG_1274.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E4"
   },
   {
@@ -563,6 +665,8 @@ const markers = [
     "thumb": "thumbs/IMG_1275.jpg",
     "full": "full/IMG_1275.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E4"
   },
   {
@@ -573,6 +677,8 @@ const markers = [
     "thumb": "thumbs/IMG_1276.jpg",
     "full": "full/IMG_1276.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -583,6 +689,8 @@ const markers = [
     "thumb": "thumbs/IMG_1277.jpg",
     "full": "full/IMG_1277.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -593,6 +701,8 @@ const markers = [
     "thumb": "thumbs/IMG_1278.jpg",
     "full": "full/IMG_1278.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E4"
   },
   {
@@ -603,6 +713,8 @@ const markers = [
     "thumb": "thumbs/IMG_1280.jpg",
     "full": "full/IMG_1280.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E4"
   },
   {
@@ -613,6 +725,8 @@ const markers = [
     "thumb": "thumbs/IMG_1281.jpg",
     "full": "full/IMG_1281.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -623,6 +737,8 @@ const markers = [
     "thumb": "thumbs/IMG_1282.jpg",
     "full": "full/IMG_1282.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -633,6 +749,8 @@ const markers = [
     "thumb": "thumbs/IMG_1283.jpg",
     "full": "full/IMG_1283.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -643,6 +761,8 @@ const markers = [
     "thumb": "thumbs/IMG_1284.jpg",
     "full": "full/IMG_1284.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -653,6 +773,8 @@ const markers = [
     "thumb": "thumbs/IMG_1285.jpg",
     "full": "full/IMG_1285.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -663,6 +785,8 @@ const markers = [
     "thumb": "thumbs/IMG_1286.jpg",
     "full": "full/IMG_1286.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -673,6 +797,8 @@ const markers = [
     "thumb": "thumbs/IMG_1287.jpg",
     "full": "full/IMG_1287.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -683,6 +809,8 @@ const markers = [
     "thumb": "thumbs/IMG_1288.jpg",
     "full": "full/IMG_1288.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E6"
   },
   {
@@ -693,6 +821,8 @@ const markers = [
     "thumb": "thumbs/IMG_1289.jpg",
     "full": "full/IMG_1289.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E6"
   },
   {
@@ -703,6 +833,8 @@ const markers = [
     "thumb": "thumbs/IMG_1290.jpg",
     "full": "full/IMG_1290.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E6"
   },
   {
@@ -713,6 +845,8 @@ const markers = [
     "thumb": "thumbs/IMG_1291.jpg",
     "full": "full/IMG_1291.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E6"
   },
   {
@@ -723,6 +857,8 @@ const markers = [
     "thumb": "thumbs/IMG_1292.jpg",
     "full": "full/IMG_1292.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E6"
   },
   {
@@ -733,6 +869,8 @@ const markers = [
     "thumb": "thumbs/IMG_1293.jpg",
     "full": "full/IMG_1293.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -743,6 +881,8 @@ const markers = [
     "thumb": "thumbs/IMG_1294.jpg",
     "full": "full/IMG_1294.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -753,6 +893,8 @@ const markers = [
     "thumb": "thumbs/IMG_1295.jpg",
     "full": "full/IMG_1295.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -763,6 +905,8 @@ const markers = [
     "thumb": "thumbs/IMG_1296.jpg",
     "full": "full/IMG_1296.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "E5"
   },
   {
@@ -773,6 +917,8 @@ const markers = [
     "thumb": "thumbs/IMG_1297.jpg",
     "full": "full/IMG_1297.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F5"
   },
   {
@@ -783,6 +929,8 @@ const markers = [
     "thumb": "thumbs/IMG_1298.jpg",
     "full": "full/IMG_1298.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F5"
   },
   {
@@ -793,6 +941,8 @@ const markers = [
     "thumb": "thumbs/IMG_1299.jpg",
     "full": "full/IMG_1299.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F5"
   },
   {
@@ -803,6 +953,8 @@ const markers = [
     "thumb": "thumbs/IMG_1300.jpg",
     "full": "full/IMG_1300.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F5"
   },
   {
@@ -813,6 +965,8 @@ const markers = [
     "thumb": "thumbs/IMG_1301.jpg",
     "full": "full/IMG_1301.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F5"
   },
   {
@@ -823,6 +977,8 @@ const markers = [
     "thumb": "thumbs/IMG_1302.jpg",
     "full": "full/IMG_1302.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -833,6 +989,8 @@ const markers = [
     "thumb": "thumbs/IMG_1303.jpg",
     "full": "full/IMG_1303.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -843,6 +1001,8 @@ const markers = [
     "thumb": "thumbs/IMG_1304.jpg",
     "full": "full/IMG_1304.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -853,6 +1013,8 @@ const markers = [
     "thumb": "thumbs/IMG_1305.jpg",
     "full": "full/IMG_1305.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -863,6 +1025,8 @@ const markers = [
     "thumb": "thumbs/IMG_1306.jpg",
     "full": "full/IMG_1306.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -873,6 +1037,8 @@ const markers = [
     "thumb": "thumbs/IMG_1308.jpg",
     "full": "full/IMG_1308.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "G4"
   },
   {
@@ -883,6 +1049,8 @@ const markers = [
     "thumb": "thumbs/IMG_1310.jpg",
     "full": "full/IMG_1310.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "G5"
   },
   {
@@ -893,6 +1061,8 @@ const markers = [
     "thumb": "thumbs/IMG_1311.jpg",
     "full": "full/IMG_1311.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "G5"
   },
   {
@@ -903,6 +1073,8 @@ const markers = [
     "thumb": "thumbs/IMG_1312.jpg",
     "full": "full/IMG_1312.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "F5"
   },
   {
@@ -913,6 +1085,8 @@ const markers = [
     "thumb": "thumbs/IMG_1314.jpg",
     "full": "full/IMG_1314.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "H5"
   },
   {
@@ -923,6 +1097,8 @@ const markers = [
     "thumb": "thumbs/IMG_1315.jpg",
     "full": "full/IMG_1315.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "H5"
   },
   {
@@ -933,6 +1109,8 @@ const markers = [
     "thumb": "thumbs/IMG_1316.jpg",
     "full": "full/IMG_1316.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "H5"
   },
   {
@@ -943,6 +1121,8 @@ const markers = [
     "thumb": "thumbs/IMG_1317.jpg",
     "full": "full/IMG_1317.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "H5"
   },
   {
@@ -953,6 +1133,8 @@ const markers = [
     "thumb": "thumbs/IMG_1318.jpg",
     "full": "full/IMG_1318.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "H5"
   },
   {
@@ -963,6 +1145,8 @@ const markers = [
     "thumb": "thumbs/IMG_1319.jpg",
     "full": "full/IMG_1319.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "H5"
   },
   {
@@ -973,6 +1157,8 @@ const markers = [
     "thumb": "thumbs/IMG_1320.jpg",
     "full": "full/IMG_1320.jpg",
     "type": "image",
+    "date": "2026-05-21",
+    "set": "old",
     "grid": "H5"
   },
   {
@@ -983,6 +1169,8 @@ const markers = [
     "full": "full/IMG_1260.jpg",
     "video": "videos/IMG_1260.mp4",
     "type": "video",
+    "date": "2026-06-01",
+    "set": "old",
     "grid": "C3"
   },
   {
@@ -993,6 +1181,8 @@ const markers = [
     "full": "full/IMG_1279.jpg",
     "video": "videos/IMG_1279.mp4",
     "type": "video",
+    "date": "2026-06-01",
+    "set": "old",
     "grid": "E4"
   },
   {
@@ -1003,6 +1193,8 @@ const markers = [
     "full": "full/IMG_1307.jpg",
     "video": "videos/IMG_1307.mp4",
     "type": "video",
+    "date": "2026-06-01",
+    "set": "old",
     "grid": "F4"
   },
   {
@@ -1013,6 +1205,8 @@ const markers = [
     "full": "full/IMG_1309.jpg",
     "video": "videos/IMG_1309.mp4",
     "type": "video",
+    "date": "2026-06-01",
+    "set": "old",
     "grid": "G4"
   },
   {
@@ -1023,12 +1217,255 @@ const markers = [
     "full": "full/IMG_1313.jpg",
     "video": "videos/IMG_1313.mp4",
     "type": "video",
+    "date": "2026-06-01",
+    "set": "old",
     "grid": "F5"
+  },
+  {
+    "name": "IMG_0150.HEIC",
+    "lat": 49.4708444,
+    "lon": 10.9117389,
+    "acc": 4.8,
+    "thumb": "thumbs/IMG_0150.jpg",
+    "full": "full/IMG_0150.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "B3"
+  },
+  {
+    "name": "IMG_0151.HEIC",
+    "lat": 49.4732167,
+    "lon": 10.9194694,
+    "acc": 22.6,
+    "thumb": "thumbs/IMG_0151.jpg",
+    "full": "full/IMG_0151.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "C2"
+  },
+  {
+    "name": "IMG_0153.HEIC",
+    "lat": 49.471,
+    "lon": 10.9202694,
+    "acc": 7.4,
+    "thumb": "thumbs/IMG_0153.jpg",
+    "full": "full/IMG_0153.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "C3"
+  },
+  {
+    "name": "IMG_0156.HEIC",
+    "lat": 49.4692722,
+    "lon": 10.9248694,
+    "acc": 3.5,
+    "thumb": "thumbs/IMG_0156.jpg",
+    "full": "full/IMG_0156.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "D3"
+  },
+  {
+    "name": "IMG_0157.HEIC",
+    "lat": 49.4690278,
+    "lon": 10.9263944,
+    "acc": 6.1,
+    "thumb": "thumbs/IMG_0157.jpg",
+    "full": "full/IMG_0157.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "D3"
+  },
+  {
+    "name": "IMG_0161.HEIC",
+    "lat": 49.4675722,
+    "lon": 10.9284306,
+    "acc": 14.0,
+    "thumb": "thumbs/IMG_0161.jpg",
+    "full": "full/IMG_0161.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "E4"
+  },
+  {
+    "name": "IMG_0162.HEIC",
+    "lat": 49.4652639,
+    "lon": 10.9217139,
+    "acc": 1375.1,
+    "thumb": "thumbs/IMG_0162.jpg",
+    "full": "full/IMG_0162.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "C4"
+  },
+  {
+    "name": "IMG_0163.HEIC",
+    "lat": 49.4654083,
+    "lon": 10.9322861,
+    "acc": 648.8,
+    "thumb": "thumbs/IMG_0163.jpg",
+    "full": "full/IMG_0163.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "E4"
+  },
+  {
+    "name": "IMG_0164.HEIC",
+    "lat": 49.4644861,
+    "lon": 10.9317611,
+    "acc": 24.6,
+    "thumb": "thumbs/IMG_0164.jpg",
+    "full": "full/IMG_0164.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "E5"
+  },
+  {
+    "name": "IMG_0165.HEIC",
+    "lat": 49.4644917,
+    "lon": 10.9317694,
+    "acc": 3.9,
+    "thumb": "thumbs/IMG_0165.jpg",
+    "full": "full/IMG_0165.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "E5"
+  },
+  {
+    "name": "IMG_0166.HEIC",
+    "lat": 49.4653806,
+    "lon": 10.932,
+    "acc": 5.0,
+    "thumb": "thumbs/IMG_0166.jpg",
+    "full": "full/IMG_0166.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "E4"
+  },
+  {
+    "name": "IMG_0168.HEIC",
+    "lat": 49.4627417,
+    "lon": 10.9297583,
+    "acc": 9.3,
+    "thumb": "thumbs/IMG_0168.jpg",
+    "full": "full/IMG_0168.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "E5"
+  },
+  {
+    "name": "IMG_0169.HEIC",
+    "lat": 49.4671778,
+    "lon": 10.9417889,
+    "acc": 1414.0,
+    "thumb": "thumbs/IMG_0169.jpg",
+    "full": "full/IMG_0169.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G4"
+  },
+  {
+    "name": "IMG_0171.HEIC",
+    "lat": 49.4643082,
+    "lon": 10.9408373,
+    "acc": 15.0,
+    "thumb": "thumbs/IMG_0171.jpg",
+    "full": "full/IMG_0171.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G5"
+  },
+  {
+    "name": "IMG_0174.HEIC",
+    "lat": 49.4640056,
+    "lon": 10.9417333,
+    "acc": 3.7,
+    "thumb": "thumbs/IMG_0174.jpg",
+    "full": "full/IMG_0174.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G5"
+  },
+  {
+    "name": "IMG_0176.HEIC",
+    "lat": 49.4649389,
+    "lon": 10.9408944,
+    "acc": 13.5,
+    "thumb": "thumbs/IMG_0176.jpg",
+    "full": "full/IMG_0176.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G4"
+  },
+  {
+    "name": "IMG_0177.HEIC",
+    "lat": 49.4648583,
+    "lon": 10.9419278,
+    "acc": 14.0,
+    "thumb": "thumbs/IMG_0177.jpg",
+    "full": "full/IMG_0177.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G4"
+  },
+  {
+    "name": "IMG_0178.HEIC",
+    "lat": 49.4648972,
+    "lon": 10.9419139,
+    "acc": 4.8,
+    "thumb": "thumbs/IMG_0178.jpg",
+    "full": "full/IMG_0178.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G4"
+  },
+  {
+    "name": "IMG_0179.HEIC",
+    "lat": 49.46485,
+    "lon": 10.9405639,
+    "acc": 10.0,
+    "thumb": "thumbs/IMG_0179.jpg",
+    "full": "full/IMG_0179.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G4"
+  },
+  {
+    "name": "IMG_0180.HEIC",
+    "lat": 49.4641,
+    "lon": 10.9409667,
+    "acc": 5.6,
+    "thumb": "thumbs/IMG_0180.jpg",
+    "full": "full/IMG_0180.jpg",
+    "type": "image",
+    "date": "2026-12-14",
+    "set": "new",
+    "grid": "G5"
   }
 ];
-const gridParams = {"minLat": 49.457453905, "maxLat": 49.479207194999994, "minLon": 10.90627527, "maxLon": 10.95381913, "cols": 9, "rows": 6};
+const gridParams = {"minLat": 49.457453905, "maxLat": 49.479207194999994, "minLon": 10.90624974, "maxLon": 10.95382246, "cols": 9, "rows": 6};
+const trails = [{"name": "Hupferla", "color": "#ff0000", "coords": [[49.46407, 10.94153], [49.46403, 10.94136], [49.46403, 10.94126], [49.46404, 10.94095], [49.46418, 10.94004], [49.46426, 10.94007], [49.4643, 10.93973], [49.46439, 10.9398], [49.46445, 10.94005], [49.46444, 10.94024], [49.46453, 10.94032], [49.46462, 10.94043], [49.46476, 10.94051], [49.46488, 10.94056], [49.46493, 10.94058]]}];
 
-const map = L.map('map', {maxZoom: 21}).setView([49.468257, 10.928446], 15);
+const map = L.map('map', {maxZoom: 21}).setView([49.467927, 10.929085], 15);
 // All providers below work from file:// (no Referer enforcement)
 const esriTopo = L.tileLayer(
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
@@ -1090,10 +1527,15 @@ const gridLayer = buildGridLayer();
 gridLayer.addTo(map);
 
 cyclOsm.addTo(map);
+const trailOverlays = {};
+trails.forEach(t => {
+  trailOverlays['Trail: ' + t.name] = L.polyline(t.coords, {color: t.color, weight: 3, opacity: 0.9})
+    .bindTooltip(t.name, {sticky: true}).addTo(map);
+});
 L.control.layers(
   { 'CyclOSM (Wege)': cyclOsm, 'Satellit': satellite, 'Esri Topo': esriTopo,
      'CartoDB Voyager': cartoLayer, 'OpenTopoMap': topoLayer },
-  { 'Wanderwege-Overlay': hikingOverlay, 'Planquadrat-Raster': gridLayer },
+  { ...trailOverlays, 'Wanderwege-Overlay': hikingOverlay, 'Planquadrat-Raster': gridLayer },
   { position: 'topright' }
 ).addTo(map);
 
@@ -1106,6 +1548,7 @@ function distM(a, b) {
 }
 
 const RADIUS_M = 20;
+const STAR = '<span class="star-badge"><svg viewBox="0 0 24 24"><path d="M12 1.5l3 7.3 7.9.6-6 5.2 1.9 7.7L12 18.1 5.2 22.3l1.9-7.7-6-5.2 7.9-.6z"/></svg></span>';
 
 // Lightbox state — group holds indices of markers in the current local set
 let lbGroup = [];
@@ -1121,7 +1564,8 @@ function showLbAt(pos) {
   const m = markers[lbGroup[lbPos]];
   const isVideo = m.type === 'video';
   const accStr = m.acc ? `  ·  ±${Math.round(m.acc)}m` : '';
-  lbCap.textContent = `${m.name}  ·  ${m.grid}${accStr}  (${lbPos + 1}/${lbGroup.length})`;
+  const dateStr = m.date ? `  ·  ${m.date.split('-').reverse().join('.')}` : '';
+  lbCap.textContent = `${m.name}${dateStr}  ·  ${m.grid}${accStr}  (${lbPos + 1}/${lbGroup.length})`;
 
   if (isVideo) {
     lbImg.style.display = 'none';
@@ -1209,8 +1653,9 @@ const cluster = L.markerClusterGroup({
   iconCreateFunction: function(c) {
     const children = c.getAllChildMarkers().slice(0, 3);
     const imgs = children.map(m => `<img src="${m._thumb}" alt="" class="${m._accClass}">`).join('');
+    const star = c.getAllChildMarkers().some(m => m._isNew) ? STAR : '';
     return L.divIcon({
-      html: `<div class="thumb-cluster">${imgs}</div>`,
+      html: `<div class="thumb-cluster">${imgs}${star}</div>`,
       className: '',
       iconSize: [72, 72],
       iconAnchor: [36, 36]
@@ -1235,19 +1680,28 @@ function accClass(acc) {
 markers.forEach((m, i) => {
   const icon = L.divIcon({
     className: 'thumb-icon',
-    html: `<div class="thumb-inner ${accClass(m.acc)}"><img src="${m.thumb}" alt="${m.name}" title="${m.name}"></div>`,
+    html: `<div class="thumb-inner ${accClass(m.acc)} "><img src="${m.thumb}" alt="${m.name}" title="${m.name}">${m.set === 'new' ? STAR : ''}</div>`,
     iconSize: [64, 64],
     iconAnchor: [32, 32]
   });
   const marker = L.marker([m.lat, m.lon], {icon});
   marker._thumb = m.thumb;
   marker._accClass = accClass(m.acc);
+  marker._isNew = m.set === 'new';
   marker._idx = i;
   marker.on('click', () => openLb(i));
   cluster.addLayer(marker);
 });
 
 map.addLayer(cluster);
+
+const legend = L.control({position: 'bottomleft'});
+legend.onAdd = () => {
+  const d = L.DomUtil.create('div', 'legend');
+  d.innerHTML = '<span style="color:#1a73e8">&#9733;</span> Aufnahme 14.12.2026<br><span style="color:#888">&#9632;</span> Aufnahmen Mai/Juni 2026';
+  return d;
+};
+legend.addTo(map);
 
 // Fit map to all markers
 const coords = markers.map(m => [m.lat, m.lon]);
