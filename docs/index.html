@@ -1460,12 +1460,24 @@ const markers = [
     "date": "2026-12-14",
     "set": "new",
     "grid": "G5"
+  },
+  {
+    "name": "IMG_0274.HEIC",
+    "lat": 49.4691,
+    "lon": 10.9264778,
+    "acc": 6.0,
+    "thumb": "thumbs/IMG_0274.jpg",
+    "full": "full/IMG_0274.jpg",
+    "type": "image",
+    "date": "2026-12-21",
+    "set": "new",
+    "grid": "D3"
   }
 ];
 const gridParams = {"minLat": 49.457453905, "maxLat": 49.479207194999994, "minLon": 10.90624974, "maxLon": 10.95382246, "cols": 9, "rows": 6};
 const trails = [{"name": "Hupferla", "color": "#ff0000", "coords": [[49.46407, 10.94153], [49.46403, 10.94136], [49.46403, 10.94126], [49.46404, 10.94095], [49.46418, 10.94004], [49.46426, 10.94007], [49.4643, 10.93973], [49.46439, 10.9398], [49.46445, 10.94005], [49.46444, 10.94024], [49.46453, 10.94032], [49.46462, 10.94043], [49.46476, 10.94051], [49.46488, 10.94056], [49.46493, 10.94058]]}];
 
-const map = L.map('map', {maxZoom: 21}).setView([49.467923, 10.929129], 15);
+const map = L.map('map', {maxZoom: 21}).setView([49.467933, 10.929106], 15);
 // All providers below work from file:// (no Referer enforcement)
 const esriTopo = L.tileLayer(
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
